@@ -1,0 +1,31 @@
+body{
+    background:#0F172A;
+    color:white;
+}
+
+.hero{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.hero .container{
+    text-align:center;
+}
+
+.upload-card{
+    border:2px dashed #475569;
+    border-radius:16px;
+    padding:40px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.upload-card:hover{
+
+    background:#1E293B;
+
+    border-color:#3B82F6;
+
+}
