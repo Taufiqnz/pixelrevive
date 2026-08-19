@@ -27,7 +27,10 @@ def upload():
         )
     )
 
-    return "Upload berhasil!"
+    return {
+        "success": True,
+        "filename": file.filename
+    }
 
 
 if __name__ == "__main__":

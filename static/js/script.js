@@ -7,6 +7,7 @@ const errorMessage = document.querySelector("#errorMessage");
 const fileInfo = document.querySelector("#fileInfo");
 const fileName = document.querySelector("#fileName");
 const fileSize = document.querySelector("#fileSize");
+const loading = document.querySelector("#loading");
 
 card.addEventListener("click", function () {
   input.click();
@@ -49,13 +50,28 @@ function processFile(file) {
 function uploadFile(file) {
   const formData = new FormData();
   formData.append("image", file);
+  loading.style.display = "block";
   fetch("/upload", {
     method: "POST",
     body: formData,
   })
-    .then((response) => response.text())
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Upload gagal");
+      }
+      return response.json();
+    })
     .then((data) => {
-      console.log(data);
+      if (data.success) {
+        console.log("Berhasil upload:", data.filename);
+      }
+    })
+    .catch((error) => {
+      console.error(error);
+      showError("Gagal mengupload gambar.");
+    })
+    .finally(() => {
+      loading.style.display = "none";
     });
 }
 
