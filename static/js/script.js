@@ -15,15 +15,7 @@ card.addEventListener("click", function () {
 input.addEventListener("change", function (event) {
   const file = event.target.files[0];
   if (!file) return;
-  if (!isValidImage(file)) {
-    showError("Harus upload gambar!");
-    return;
-  }
-  if (!isValidSize(file)) {
-    showError("Ukuran maksimal 10 MB!");
-    return;
-  }
-  showPreview(file);
+  processFile(file);
 });
 
 card.addEventListener("dragover", function (event) {
@@ -41,6 +33,32 @@ function showPreview(file) {
   fileInfo.style.display = "block";
 }
 
+function processFile(file) {
+  if (!isValidImage(file)) {
+    showError("Harus upload gambar!");
+    return;
+  }
+  if (!isValidSize(file)) {
+    showError("Ukuran maksimal 10 MB!");
+    return;
+  }
+  showPreview(file);
+  uploadFile(file);
+}
+
+function uploadFile(file) {
+  const formData = new FormData();
+  formData.append("image", file);
+  fetch("/upload", {
+    method: "POST",
+    body: formData,
+  })
+    .then((response) => response.text())
+    .then((data) => {
+      console.log(data);
+    });
+}
+
 function showError(message) {
   errorMessage.textContent = message;
   errorMessage.style.display = "block";
@@ -51,15 +69,7 @@ card.addEventListener("drop", function (event) {
   card.classList.remove("dragover");
   const file = event.dataTransfer.files[0];
   if (!file) return;
-  if (!isValidImage(file)) {
-    showError("Harus upload gambar!");
-    return;
-  }
-  if (!isValidSize(file)) {
-    showError("Ukuran maksimal 10 MB!");
-    return;
-  }
-  showPreview(file);
+  processFile(file);
 });
 
 function isValidImage(file) {
